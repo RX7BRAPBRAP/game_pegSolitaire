@@ -44,3 +44,48 @@ def type_bille(bille: dict) -> bool:
     return True
 
 
+#commenter les fonctions + revenir sur "qualité du code" de chaque fonction
+def construireBille(propriete: str = CONST.PEG) -> dict[str,str] :
+    """
+    f
+    :param propriete:
+    :return:
+    """
+    if type(propriete) is not str:
+        raise TypeError("Construire bille: Le paramètre n’est pas une chaîne de caractères")
+
+    if propriete not in CONST.PROPERTIES :
+        raise ValueError(f"construireBille : la propriété {propriete} n’est pas reconnue")
+
+    bille = dict()
+    bille[CONST.PROPERTY] = propriete
+    return bille
+
+def construireVide() -> dict :
+    """
+    f
+    :return:
+    """
+    bille = dict()
+    bille[CONST.PROPERTY] = CONST.EMPTY
+    return bille
+
+def getPropertyBille(bille : dict) -> str :
+    """
+    f
+    :param bille:
+    :return:
+    """
+    if type(bille)[CONST.PROPERTY] not in CONST.PROPERTIES :
+        raise TypeError("setPropertyBille : Le paramètre n’est pas une bille")
+    return bille[CONST.PROPERTY]
+
+def setPropertyBille(bille : dict, propriete: str) -> None:
+    """
+    f
+    :param bille:
+    :param propriete:
+    :return:
+    """
+    bille[CONST.PROPERTY] = propriete
+    return None
