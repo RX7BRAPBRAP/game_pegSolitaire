@@ -44,3 +44,107 @@ def type_plateau(plateau: list[list[dict[str, str] | None]]) -> bool:
         return False
     return True
 
+
+def construirePlateauAnglais() -> list:
+    bille = dict()
+    bille[CONST.PROPERTY] = CONST.PEG
+    ligne = []
+
+    for i in range(7):
+        col = []
+        for j in range(7):
+            if (i < 2 and j < 2) or (i < 2 and j > 4) or (i > 4 and j < 2) or (i > 4 and j > 4):
+                col.append(None)
+            elif i == 3 and j == 3 :
+                billeVide= dict()
+                billeVide[CONST.PROPERTY] = CONST.EMPTY
+                col.append(billeVide)
+            else :
+                col.append(bille)
+        ligne.append(col)
+
+    return ligne
+
+
+def construirePlateauAllemand() -> list:
+    bille = dict()
+    bille[CONST.PROPERTY] = CONST.PEG
+    ligne = []
+
+    for i in range(9):
+        col = []
+        for j in range(9):
+            if (i < 3 and j < 3) or (i < 3 and j > 5) or (i > 5 and j < 3) or (i > 5 and j > 5):
+                col.append(None)
+            elif i == 4 and j == 4 :
+                billeVide= dict()
+                billeVide[CONST.PROPERTY] = CONST.EMPTY
+                col.append(billeVide)
+            else :
+                col.append(bille)
+        ligne.append(col)
+
+    return ligne
+
+
+def construirePlateauAsymetrique() -> list:
+    bille = dict()
+    bille[CONST.PROPERTY] = CONST.PEG
+    ligne = []
+
+    for i in range(7):
+        col = []
+        for j in range(7):
+            if (i < 2 and j < 3) or (i < 2 and j > 4) or (i > 5 and j < 2) or (i > 5 and j > 4):
+                col.append(None)
+            elif i == 4 and j == 5 :
+                billeVide= dict()
+                billeVide[CONST.PROPERTY] = CONST.EMPTY
+                col.append(billeVide)
+            else :
+                col.append(bille)
+        ligne.append(col)
+
+    return ligne
+
+
+def construirePlateauDiamant() -> list:
+    bille = dict()
+    bille[CONST.PROPERTY] = CONST.PEG
+    ligne = []
+
+    for i in range(9):
+        col = []
+        for j in range(9):
+            if (9//2-i) + (9//2+j) <= 9//2 :
+                col.append(bille)
+            elif i == 5 and j == 5 :
+                billeVide= dict()
+                billeVide[CONST.PROPERTY] = CONST.EMPTY
+                col.append(billeVide)
+            else :
+                col.append(None)
+        ligne.append(col)
+
+    return ligne
+
+
+def construirePlateauEurope() -> list:
+    bille = dict()
+    bille[CONST.PROPERTY] = CONST.PEG
+    ligne = []
+
+    for i in range(9):
+        col = []
+        for j in range(9):
+            if (i == 0 and (j < 2 or j > 4)) or (i == 1  and j == 1 or (j == 6)) or (i == 5  and (j == 0 or j == 6)) or (i == 6 and j < 2 or j > 4 ) or (i == 6 and j > 4):
+                col.append(bille)
+            elif i == 2 and j == 3 :
+                billeVide= dict()
+                billeVide[CONST.PROPERTY] = CONST.EMPTY
+                col.append(billeVide)
+            else :
+                col.append(None)
+        ligne.append(col)
+
+    return ligne
