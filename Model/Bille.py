@@ -47,9 +47,11 @@ def type_bille(bille: dict) -> bool:
 #commenter les fonctions + revenir sur "qualité du code" de chaque fonction
 def construireBille(propriete: str = CONST.PEG) -> dict[str,str] :
     """
-    f
-    :param propriete:
-    :return:
+    Fonction permettant de construire une bille avec la propriété donnée
+    :param propriete: Propriété de la bille à construire (par défaut, simple bille)
+    :return: Dictionnaire représentant une bille
+    :raise TypeError: Si le paramètre n’est pas une chaîne de caractères
+    :raise ValueError: Si le paramètre ne correspond pas à une propriété
     """
     if type(propriete) is not str:
         raise TypeError("Construire bille: Le paramètre n’est pas une chaîne de caractères")
@@ -63,8 +65,8 @@ def construireBille(propriete: str = CONST.PEG) -> dict[str,str] :
 
 def construireVide() -> dict :
     """
-    f
-    :return:
+    Fonction permettant de construire le vide d'une bille
+    :return: Dictionnaire représentant une bille "vide"
     """
     bille = dict()
     bille[CONST.PROPERTY] = CONST.EMPTY
@@ -72,20 +74,31 @@ def construireVide() -> dict :
 
 def getPropertyBille(bille : dict) -> str :
     """
-    f
-    :param bille:
-    :return:
+    Fonction permettant de connaitre la propriété d'une bille
+    :param bille: Objet dont on veut connaître l'état
+    :return: La propriété de la bille
     """
     if type(bille)[CONST.PROPERTY] not in CONST.PROPERTIES :
-        raise TypeError("setPropertyBille : Le paramètre n’est pas une bille")
+        raise TypeError("getPropertyBille : Le paramètre n’est pas une bille")
+
     return bille[CONST.PROPERTY]
 
 def setPropertyBille(bille : dict, propriete: str) -> None:
     """
-    f
-    :param bille:
-    :param propriete:
-    :return:
+    Fonction permettant de modifier la propriété d'une bille
+    :param bille: Objet dont on veut changer l'état
+    :param propriete: type qu'on veut attribuer à la bille
+    :return: None
     """
+    if type(bille) is not dict :
+        raise TypeError("setPropertyBille : Le premier paramètre n’est pas une bille")
+
+    if type(propriete) is not str :
+        raise TypeError("sePropertyBille : Le second paramètre n'est pas une chaîne de caractères")
+
+    if type(bille)[CONST.PROPERTY] not in CONST.PROPERTIES :
+        raise ValueError(f"Le second paramètre {propriete} n’est pas une propriété")
+
     bille[CONST.PROPERTY] = propriete
+
     return None
