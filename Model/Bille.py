@@ -72,31 +72,38 @@ def construireVide() -> dict :
     bille[CONST.PROPERTY] = CONST.EMPTY
     return bille
 
-def getPropertyBille(bille : dict) -> str :
+def getPropertyBille(bille : dict[str,str]) -> str :
     """
     Fonction permettant de connaitre la propriété d'une bille
     :param bille: Objet dont on veut connaître l'état
     :return: La propriété de la bille
+    :raise TypeError : si le paramètre est une bille
     """
-    if type(bille)[CONST.PROPERTY] not in CONST.PROPERTIES :
+    if type_bille(bille) is False :
         raise TypeError("getPropertyBille : Le paramètre n’est pas une bille")
 
-    return bille[CONST.PROPERTY]
+    prop = bille[CONST.PROPERTY]
 
-def setPropertyBille(bille : dict, propriete: str) -> None:
+    return prop
+
+
+def setPropertyBille(bille : dict[str,str], propriete: str) -> None:
     """
     Fonction permettant de modifier la propriété d'une bille
     :param bille: Objet dont on veut changer l'état
     :param propriete: type qu'on veut attribuer à la bille
+    :raise TypeError : si le premier paramètre n'est pas une bille
+    :raise TypeError : si le second paramètre n'est pas de type str
+    :raise ValueError : si le second paramètre est une propriété
     :return: None
     """
-    if type(bille) is not dict :
+    if type_bille(bille) is False :
         raise TypeError("setPropertyBille : Le premier paramètre n’est pas une bille")
 
     if type(propriete) is not str :
         raise TypeError("sePropertyBille : Le second paramètre n'est pas une chaîne de caractères")
 
-    if type(bille)[CONST.PROPERTY] not in CONST.PROPERTIES :
+    if propriete not in CONST.PROPERTIES :
         raise ValueError(f"Le second paramètre {propriete} n’est pas une propriété")
 
     bille[CONST.PROPERTY] = propriete
