@@ -182,3 +182,38 @@ def getDimensionsPlateau(plateau: list) -> tuple[int, int] :
         raise TypeError("getDimensionsPlateau : le paramètre n’est pas un plateau")
 
     return nbli, nbcol
+
+
+def verifierPositionPlateau(plateau: list, position: dict)-> bool:
+    """
+    Fonction qui verifie la position du plateau
+    :param plateau: plateau sur lequel on veut verifier la position d'une bille
+    :param position:
+    :return: True si la position existe, False sinon
+    """
+    if type_plateau(plateau) is False :
+        raise TypeError("verifierPositionPlateau : le premier paramètre n’est pas un plateau ")
+
+    if type_plateau(plateau) is False :
+        raise TypeError("verifierPositionPlateau : le second paramètre n’est pas une position")
+
+    dim = getDimensionsPlateau(plateau)
+    res = False
+    if (position[0] >= 0 and position[0] <= dim[0]) and (position[1] >= 0 and position[1] <= dim[1]) :
+        res = True
+
+    return res
+
+
+def getPropertyPlateau(plateau: list, position: dict) -> str :
+    """
+    Fonction qui retourne la propriete de la position sur le plateau
+    :param plateau:
+    :param position:
+    :return:
+    """
+    res = CONST.PEG
+
+    if plateau[position[nline]][position[ncol]] == CONST.EMPTY :
+        res = CONST.EMPTY
+
