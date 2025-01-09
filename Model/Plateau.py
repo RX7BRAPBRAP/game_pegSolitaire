@@ -46,6 +46,10 @@ def type_plateau(plateau: list[list[dict[str, str] | None]]) -> bool:
 
 
 def construirePlateauAnglais() -> list:
+    """
+Fonction créant le plateau type Anglais
+    :return: le plateau type Anglais
+    """
     bille = dict()
     bille[CONST.PROPERTY] = CONST.PEG
     ligne = []
@@ -67,6 +71,10 @@ def construirePlateauAnglais() -> list:
 
 
 def construirePlateauAllemand() -> list:
+    """
+    Fonction créant le plateau type Allemand
+    :return: le plateau type Allemand
+    """
     bille = dict()
     bille[CONST.PROPERTY] = CONST.PEG
     ligne = []
@@ -88,13 +96,17 @@ def construirePlateauAllemand() -> list:
 
 
 def construirePlateauAsymetrique() -> list:
+    """
+    Fonction créant le plateau type Asymétrique
+    :return: le plateau type Asymetrique
+    """
     bille = dict()
     bille[CONST.PROPERTY] = CONST.PEG
     ligne = []
 
-    for i in range(7):
+    for i in range(8):
         col = []
-        for j in range(7):
+        for j in range(8):
             if (i < 2 and j < 3) or (i < 2 and j > 4) or (i > 5 and j < 2) or (i > 5 and j > 4):
                 col.append(None)
             elif i == 4 and j == 5 :
@@ -109,6 +121,10 @@ def construirePlateauAsymetrique() -> list:
 
 
 def construirePlateauDiamant() -> list:
+    """
+    Fonction créant le plateau type Diamant
+    :return: le plateau type Diamant
+    """
     bille = dict()
     bille[CONST.PROPERTY] = CONST.PEG
     ligne = []
@@ -130,21 +146,39 @@ def construirePlateauDiamant() -> list:
 
 
 def construirePlateauEurope() -> list:
+    """
+    Fonction créant le plateau type Europe
+    :return: le plateau type Europe
+    """
     bille = dict()
     bille[CONST.PROPERTY] = CONST.PEG
     ligne = []
 
-    for i in range(9):
+    for i in range(7):
         col = []
-        for j in range(9):
-            if (i == 0 and (j < 2 or j > 4)) or (i == 1  and j == 1 or (j == 6)) or (i == 5  and (j == 0 or j == 6)) or (i == 6 and j < 2 or j > 4 ) or (i == 6 and j > 4):
-                col.append(bille)
+        for j in range(7):
+            if (i == 0 and (j < 2 or j > 4)) or (i == 1  and (j == 1 or j == 6)) or (i == 5  and (j == 0 or j == 6)) or (i == 6 and (j < 2 or j > 4)) or (i == 6 and j > 4):
+                col.append(None)
             elif i == 2 and j == 3 :
                 billeVide= dict()
                 billeVide[CONST.PROPERTY] = CONST.EMPTY
                 col.append(billeVide)
             else :
-                col.append(None)
+                col.append(bille)
         ligne.append(col)
 
     return ligne
+
+def getDimensionsPlateau(plateau: list) -> tuple[int, int] :
+    """
+    Fonction qui retourne la dimension du plateau
+    :param plateau: plateau dont on veut connaitre les dimensions
+    :return: nombre de lignes et de colonnes du plateau
+    """
+    nbli = len(plateau)
+    nbcol = len(plateau[0])
+
+    if type_plateau(plateau) is False :
+        raise TypeError("getDimensionsPlateau : le paramètre n’est pas un plateau")
+
+    return nbli, nbcol
