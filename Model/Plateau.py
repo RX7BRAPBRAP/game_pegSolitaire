@@ -175,13 +175,11 @@ def getDimensionsPlateau(plateau: list) -> tuple[int, int] :
     :param plateau: plateau dont on veut connaitre les dimensions
     :return: nombre de lignes et de colonnes du plateau
     """
-    nbli = len(plateau)
-    nbcol = len(plateau[0])
 
     if type_plateau(plateau) is False :
         raise TypeError("getDimensionsPlateau : le paramètre n’est pas un plateau")
 
-    return nbli, nbcol
+    return len(plateau),len(plateau[0])
 
 
 def verifierPositionPlateau(plateau: list, position: dict)-> bool:
@@ -191,18 +189,14 @@ def verifierPositionPlateau(plateau: list, position: dict)-> bool:
     :param position:
     :return: True si la position existe, False sinon
     """
-    if type_plateau(plateau) is False :
+    if not type_plateau(plateau) :
         raise TypeError("verifierPositionPlateau : le premier paramètre n’est pas un plateau ")
 
-    if type_plateau(plateau) is False :
+    if not type_position(position) :
         raise TypeError("verifierPositionPlateau : le second paramètre n’est pas une position")
 
-    dim = getDimensionsPlateau(plateau)
-    res = False
-    if (position[0] >= 0 and position[0] <= dim[0]) and (position[1] >= 0 and position[1] <= dim[1]) :
-        res = True
-
-    return res
+    nbligne, nbcolonne = getDimensionsPlateau(plateau)
+    return position[CONST.NLINE] >= 0 and position[CONST.NLINE] < nbligne and position[CONST.NCOL] >= 0 and position[CONST.NCOL] < nbcolonne and plateau[position[CONST.NLINE]][position[CONST.NCOL]] != None
 
 
 def getPropertyPlateau(plateau: list, position: dict) -> str :
@@ -212,8 +206,8 @@ def getPropertyPlateau(plateau: list, position: dict) -> str :
     :param position:
     :return:
     """
-    res = CONST.PEG
 
-    if plateau[position[nline]][position[ncol]] == CONST.EMPTY :
-        res = CONST.EMPTY
+    if not verifierPositionPlateau(plateau, position) :
+        raise ValueError("getPropertyPlateau : La position est en dehors du plateau")
 
+    return plateau[position[CONST.NLINE]][position[CONST.NCOL]][CONST.PROPERTY]
