@@ -52,16 +52,17 @@ Fonction créant le plateau type Anglais
     """
     bille = dict()
     bille[CONST.PROPERTY] = CONST.PEG
+    billeVide = dict()
+    billeVide[CONST.PROPERTY] = CONST.EMPTY
     ligne = []
+    taillePlateau = 7
 
-    for i in range(7):
+    for i in range(taillePlateau):
         col = []
-        for j in range(7):
+        for j in range(taillePlateau):
             if (i < 2 and j < 2) or (i < 2 and j > 4) or (i > 4 and j < 2) or (i > 4 and j > 4):
                 col.append(None)
             elif i == 3 and j == 3 :
-                billeVide= dict()
-                billeVide[CONST.PROPERTY] = CONST.EMPTY
                 col.append(billeVide)
             else :
                 col.append(bille)
@@ -77,16 +78,17 @@ def construirePlateauAllemand() -> list:
     """
     bille = dict()
     bille[CONST.PROPERTY] = CONST.PEG
+    billeVide = dict()
+    billeVide[CONST.PROPERTY] = CONST.EMPTY
     ligne = []
+    taillePlateau = 9
 
-    for i in range(9):
+    for i in range(taillePlateau):
         col = []
-        for j in range(9):
+        for j in range(taillePlateau):
             if (i < 3 and j < 3) or (i < 3 and j > 5) or (i > 5 and j < 3) or (i > 5 and j > 5):
                 col.append(None)
             elif i == 4 and j == 4 :
-                billeVide= dict()
-                billeVide[CONST.PROPERTY] = CONST.EMPTY
                 col.append(billeVide)
             else :
                 col.append(bille)
@@ -102,16 +104,17 @@ def construirePlateauAsymetrique() -> list:
     """
     bille = dict()
     bille[CONST.PROPERTY] = CONST.PEG
+    billeVide = dict()
+    billeVide[CONST.PROPERTY] = CONST.EMPTY
     ligne = []
+    taillePlateau = 8
 
-    for i in range(8):
+    for i in range(taillePlateau):
         col = []
-        for j in range(8):
-            if (i < 2 and j < 3) or (i < 2 and j > 4) or (i > 5 and j < 2) or (i > 5 and j > 4):
+        for j in range(taillePlateau):
+            if (i < 3 and j < 2) or (i < 3 and j > 4) or (i > 5 and j < 2) or (i > 5 and j > 4):
                 col.append(None)
-            elif i == 4 and j == 5 :
-                billeVide= dict()
-                billeVide[CONST.PROPERTY] = CONST.EMPTY
+            elif i == 4 and j == 3 :
                 col.append(billeVide)
             else :
                 col.append(bille)
@@ -127,22 +130,31 @@ def construirePlateauDiamant() -> list:
     """
     bille = dict()
     bille[CONST.PROPERTY] = CONST.PEG
-    ligne = []
+    billeVide = dict()
+    billeVide[CONST.PROPERTY] = CONST.EMPTY
+    plateau = []
+    nbBilleAjouter = 1
+    taillePlateau = 9
 
-    for i in range(9):
-        col = []
-        for j in range(9):
-            if (9//2-i) + (9//2+j) <= 9//2 :
-                col.append(bille)
-            elif i == 5 and j == 5 :
-                billeVide= dict()
-                billeVide[CONST.PROPERTY] = CONST.EMPTY
-                col.append(billeVide)
-            else :
-                col.append(None)
-        ligne.append(col)
 
-    return ligne
+    for i in range(taillePlateau):
+        ligne = []
+        if i == 4:
+            ligne.extend([bille] * (nbBilleAjouter // 2))
+            ligne.append(billeVide)
+            ligne.extend([bille] * (nbBilleAjouter // 2))
+        else:
+            ligne.extend([None] * ((taillePlateau - nbBilleAjouter) // 2))
+            ligne.extend([bille] * (nbBilleAjouter))
+            ligne.extend([None] * ((taillePlateau - nbBilleAjouter) // 2))
+
+        if i < 4:
+            nbBilleAjouter += 2
+        elif i >= 4:
+            nbBilleAjouter -= 2
+        plateau.append(ligne)
+
+    return plateau
 
 
 def construirePlateauEurope() -> list:
@@ -152,22 +164,30 @@ def construirePlateauEurope() -> list:
     """
     bille = dict()
     bille[CONST.PROPERTY] = CONST.PEG
-    ligne = []
+    billeVide = dict()
+    billeVide[CONST.PROPERTY] = CONST.EMPTY
+    plateau = []
+    nbBilleAjouter = 3
+    taillePlateau = 7
 
-    for i in range(7):
-        col = []
-        for j in range(7):
-            if (i == 0 and (j < 2 or j > 4)) or (i == 1  and (j == 1 or j == 6)) or (i == 5  and (j == 0 or j == 6)) or (i == 6 and (j < 2 or j > 4)) or (i == 6 and j > 4):
-                col.append(None)
-            elif i == 2 and j == 3 :
-                billeVide= dict()
-                billeVide[CONST.PROPERTY] = CONST.EMPTY
-                col.append(billeVide)
-            else :
-                col.append(bille)
-        ligne.append(col)
+    for i in range(taillePlateau):
+        ligne = []
+        if i == 2:
+            ligne.extend([bille] * (nbBilleAjouter // 2))
+            ligne.append(billeVide)
+            ligne.extend([bille] * (nbBilleAjouter // 2))
+        else:
+            ligne.extend([None] * ((taillePlateau - nbBilleAjouter) // 2))
+            ligne.extend([bille] * nbBilleAjouter)
+            ligne.extend([None] * ((taillePlateau - nbBilleAjouter) // 2))
 
-    return ligne
+        if i < 3:
+            nbBilleAjouter += 2
+        elif i >= 3:
+            nbBilleAjouter -= 2
+        plateau.append(ligne)
+
+    return plateau
 
 def getDimensionsPlateau(plateau: list) -> tuple[int, int] :
     """
@@ -175,18 +195,21 @@ def getDimensionsPlateau(plateau: list) -> tuple[int, int] :
     :param plateau: plateau dont on veut connaitre les dimensions
     :return: nombre de lignes et de colonnes du plateau
     """
-
     if type_plateau(plateau) is False :
         raise TypeError("getDimensionsPlateau : le paramètre n’est pas un plateau")
 
-    return len(plateau),len(plateau[0])
+
+    nbLignes = len(plateau)
+    nbColonnes = len(plateau[0])
+
+    return nbLignes, nbColonnes
 
 
 def verifierPositionPlateau(plateau: list, position: dict)-> bool:
     """
     Fonction qui verifie la position du plateau
     :param plateau: plateau sur lequel on veut verifier la position d'une bille
-    :param position:
+    :param position: position à vérifier sur le plateau
     :return: True si la position existe, False sinon
     """
     if not type_plateau(plateau) :
@@ -211,3 +234,24 @@ def getPropertyPlateau(plateau: list, position: dict) -> str :
         raise ValueError("getPropertyPlateau : La position est en dehors du plateau")
 
     return plateau[position[CONST.NLINE]][position[CONST.NCOL]][CONST.PROPERTY]
+
+
+def afficherPlateau(plateau: list)  -> None :
+    listeLettres = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I']
+
+    for i in range(len(plateau)) :
+        print(listeLettres[i], end = ' ')
+        for j in range(len(plateau[0])) :
+            if plateau[i][j] != None :
+                if plateau[i][j][CONST.PROPERTY] == CONST.EMPTY :
+                    print('.', end = ' ')
+                else :
+                    print('O', end = ' ')
+            else :
+                print(' ', end = ' ')
+        print()
+    print(' ', end = ' ')
+    for n in range(0,len(plateau)) :
+        print(n+1, end = ' ')
+
+    return None
