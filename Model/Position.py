@@ -62,7 +62,7 @@ def construirePosition(nline : int, ncol : int) -> dict[str,int]:
     :param nline: désigne la ligne (x) de la position
     :param ncol: désigne la colonne (y) de la position
     :return: Dictionnaire représentant la position
-    :raise TypeError:
+    :raise TypeError: vérifie que les paramètres sont de type int
     """
 
     if type(nline) is not int or type(ncol) is not int:
@@ -77,9 +77,9 @@ def construirePosition(nline : int, ncol : int) -> dict[str,int]:
 def getLignePosition(position: dict) -> int :
     """
     Fonction permettant de retourner la ligne de la position
-    :param position:
-    :return:
-    :raise TypeError:
+    :param position: position dont on veut connaitre la ligne
+    :return: le numéro de ligne
+    :raise TypeError: vérifie le type du paramètre
     """
     if type_position(position) is False:
         raise TypeError("getLignePosition : Le paramètre n’est pas une position")
@@ -91,8 +91,8 @@ def getLignePosition(position: dict) -> int :
 def getColonnePosition(position: dict) -> int :
     """
     Fonction permettant de retourner la colonne de la position
-    :param position:
-    :return:
+    :param position: position dont on veut connaitre la colonne
+    :return: vérifie le type du paramètre
     """
     if type_position(position) is False:
         raise TypeError("getColonnePosition : Le paramètre n’est pas une position ")
