@@ -77,9 +77,9 @@ def getPropertyBille(bille : dict[str,str]) -> str :
     Fonction permettant de connaitre la propriété d'une bille
     :param bille: Objet dont on veut connaître l'état
     :return: La propriété de la bille
-    :raise TypeError : si le paramètre est une bille
+    :raise TypeError : vérifie si le paramètre est une bille
     """
-    if type_bille(bille) is False :
+    if not type_bille(bille) :
         raise TypeError("getPropertyBille : Le paramètre n’est pas une bille")
 
     prop = bille[CONST.PROPERTY]

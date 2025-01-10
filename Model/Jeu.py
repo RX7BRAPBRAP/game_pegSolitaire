@@ -39,6 +39,8 @@ def construireJeu(configPlateau: dict) -> dict :
     """
     Fcontion permettant de construire un jeu
     :param configPlateau: configuration du plateau souhaité
+    :raise TypeError: vérifie que le paramètre est de type str
+    :raise ValueError: vérifie que le paramètre est un jeu
     :return: dictionnaire de jeu
     """
     if type(configPlateau) is not str:
@@ -78,6 +80,7 @@ def getNomJeu(jeu: dict) -> str :
     """
     Fonction permettant de récupérer le Nom du jeu
     :param jeu: jeu dont on veut connaitre le nom
+    :raise TypeError: vérifie que le paramètre est de type jeu
     :return: le nom du jeu
     """
     if not type_jeu(jeu) :
@@ -88,6 +91,7 @@ def getCentreJeu(jeu: dict) -> dict :
     """
     Fonction permettant de récupérer la position du centre du jeu
     :param jeu: jeu dont on veut connaitre la position du centre du jeu
+    :raise TypeError: vérifie que le paramètre est de type jeu
     :return: la position du centre du jeu
     """
     if not type_jeu(jeu) :
@@ -98,6 +102,7 @@ def getPlateauJeu(jeu: dict) -> dict :
     """
     Fonction permettant de récupérer le plateau du jeu
     :param jeu: jeu dont on veut connaitre la disposition du plateau
+    :raise TypeError: vérifie que le paramètre est de type jeu
     :return: le plateau du jeu
     """
     if not type_jeu(jeu) :
@@ -108,8 +113,10 @@ def getSymetriesJeu(jeu: dict) -> str :
     """
     Fonction permettant de savoir si le plateau est symétrique
     :param jeu: jeu dont on veut connaitre la symétrie
+    :raise TypeError: vérifie que le paramètre est de type jeu
     :return: la symétrie du plateau
     """
     if not type_jeu(jeu) :
         raise TypeError("getSymetriesJeu : Le paramètre ne représente pas un jeu")
+
     return jeu[CONST.SYMMETRIES]

@@ -61,8 +61,9 @@ def construirePosition(nline : int, ncol : int) -> dict[str,int]:
     Fonction permettant de construire la position
     :param nline: désigne la ligne (x) de la position
     :param ncol: désigne la colonne (y) de la position
-    :return: Dictionnaire représentant la position
     :raise TypeError: vérifie que les paramètres sont de type int
+    :return: Dictionnaire représentant la position
+
     """
 
     if type(nline) is not int or type(ncol) is not int:
@@ -78,8 +79,8 @@ def getLignePosition(position: dict) -> int :
     """
     Fonction permettant de retourner la ligne de la position
     :param position: position dont on veut connaitre la ligne
+    :raise TypeError: vérifie que le paramètre est un dictionnaire
     :return: le numéro de ligne
-    :raise TypeError: vérifie le type du paramètre
     """
     if type_position(position) is False:
         raise TypeError("getLignePosition : Le paramètre n’est pas une position")
@@ -92,7 +93,8 @@ def getColonnePosition(position: dict) -> int :
     """
     Fonction permettant de retourner la colonne de la position
     :param position: position dont on veut connaitre la colonne
-    :return: vérifie le type du paramètre
+    :raise TypeError: vérifie que le paramètre est un dictionnaire
+    :return: le numéro de colonne
     """
     if type_position(position) is False:
         raise TypeError("getColonnePosition : Le paramètre n’est pas une position ")
@@ -106,8 +108,9 @@ def positionToTuple(position: dict) -> tuple :
     """
     Fonction qui transforme une position en tuple
     :param position: position que l'on veut transformer en tuple
-    :return: un tuple de position
     :raise TypeError: vérifie que le paramètre est une position
+    :return: un tuple de position
+
     """
 
     if not type_position(position) :
@@ -120,11 +123,12 @@ def tupleToPosition(pos: tuple) -> dict:
     """
     Fonction qui transforme un tuple en position
     :param pos: tuple que l'on veut transformer en position
-    :return: un dictionnaire de position
     :raise TypeError: vérifie que le paramètre est un tuple
+    :return: un dictionnaire de position
     """
     if not type_tuple_position(pos) :
         raise TypeError("tupleToPosition : Le paramètre ne correspond pas à une position")
 
     return construirePosition(pos[0], pos[1])
+
 

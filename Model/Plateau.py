@@ -194,6 +194,7 @@ def getPropertyPlateau(plateau: list, position: dict) -> str :
     Fonction qui retourne la propriete de la position sur le plateau
     :param plateau: plateau sur lequel on veut verifier la propriété d'une bille
     :param position: position pour laquelle on veut connaitre la proprété de la bille
+    :raise ValueError: vérifie que la position
     :return: la propriété de la position sur le plateau
     """
 
