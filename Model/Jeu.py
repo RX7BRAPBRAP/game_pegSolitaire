@@ -33,3 +33,48 @@ def type_jeu(jeu: dict) -> bool:
     if jeu[CONST.SYMMETRIES] not in CONST.SYMMETRY_VALUES:
         return False
     return True
+
+
+def construireJeu(configPlateau: dict) -> dict :
+    """
+    Fcontion permettant de construire un jeu
+    :param configPlateau: configuration du plateau souhaité
+    :return: dictionnaire de jeu
+    """
+    if type(configPlateau) is not str:
+        raise TypeError("construireJeu : le paramètre n’est pas une chaîne de caractères")
+    if configPlateau not in CONST.CONFIGURATIONS:
+        raise ValueError (f"construireJeu : La configuration {configPlateau} n’est pas reconnue")
+
+    jeu = dict()
+    jeu[CONST.NAME] = configPlateau
+    jeu[CONST.SYMMETRIES] = CONST.ALL
+
+    if configPlateau == CONST.ENGLISH :
+        jeu[CONST.BOARD] = construirePlateauAnglais()
+
+    elif configPlateau == CONST.GERMAN :
+        jeu[CONST.BOARD] = construirePlateauAllemand()
+
+    elif configPlateau == CONST.EUROPE :
+        jeu[CONST.BOARD] = construirePlateauEurope()
+
+    elif configPlateau == CONST.DIAMOND :
+        jeu[CONST.BOARD] = construirePlateauDiamant()
+
+    elif configPlateau == CONST.ASYMMETRIC :
+        jeu[CONST.BOARD] = construirePlateauAsymetrique()
+        jeu[CONST.SYMMETRIES] = CONST.NONE
+
+    i = 0
+    res = False
+    while i < len(jeu[CONST.BOARD]) and res == False :
+        j = 0
+        while j < len(jeu[CONST.BOARD]) and res == False :
+            if getPropertyPlateau(jeu[CONST.BOARD],construirePosition(i,j))  == construireVide() :
+                jeu[CONST.CENTER] = construirePosition(i,j)
+                res = True
+            j += 1
+        i += 1
+
+    return jeu
