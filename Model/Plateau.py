@@ -50,10 +50,6 @@ def construirePlateauAnglais() -> list:
 Fonction créant le plateau type Anglais
     :return: le plateau type Anglais
     """
-    bille = dict()
-    bille[CONST.PROPERTY] = CONST.PEG
-    billeVide = dict()
-    billeVide[CONST.PROPERTY] = CONST.EMPTY
     ligne = []
     taillePlateau = 7
 
@@ -63,9 +59,9 @@ Fonction créant le plateau type Anglais
             if (i < 2 and j < 2) or (i < 2 and j > 4) or (i > 4 and j < 2) or (i > 4 and j > 4):
                 col.append(None)
             elif i == 3 and j == 3 :
-                col.append(billeVide)
+                col.append(construireVide())
             else :
-                col.append(bille)
+                col.append(construireBille())
         ligne.append(col)
 
     return ligne
@@ -76,10 +72,6 @@ def construirePlateauAllemand() -> list:
     Fonction créant le plateau type Allemand
     :return: le plateau type Allemand
     """
-    bille = dict()
-    bille[CONST.PROPERTY] = CONST.PEG
-    billeVide = dict()
-    billeVide[CONST.PROPERTY] = CONST.EMPTY
     ligne = []
     taillePlateau = 9
 
@@ -89,9 +81,9 @@ def construirePlateauAllemand() -> list:
             if (i < 3 and j < 3) or (i < 3 and j > 5) or (i > 5 and j < 3) or (i > 5 and j > 5):
                 col.append(None)
             elif i == 4 and j == 4 :
-                col.append(billeVide)
+                col.append(construireVide())
             else :
-                col.append(bille)
+                col.append(construireBille())
         ligne.append(col)
 
     return ligne
@@ -102,10 +94,6 @@ def construirePlateauAsymetrique() -> list:
     Fonction créant le plateau type Asymétrique
     :return: le plateau type Asymetrique
     """
-    bille = dict()
-    bille[CONST.PROPERTY] = CONST.PEG
-    billeVide = dict()
-    billeVide[CONST.PROPERTY] = CONST.EMPTY
     ligne = []
     taillePlateau = 8
 
@@ -115,9 +103,9 @@ def construirePlateauAsymetrique() -> list:
             if (i < 3 and j < 2) or (i < 3 and j > 4) or (i > 5 and j < 2) or (i > 5 and j > 4):
                 col.append(None)
             elif i == 4 and j == 3 :
-                col.append(billeVide)
+                col.append(construireVide())
             else :
-                col.append(bille)
+                col.append(construireBille())
         ligne.append(col)
 
     return ligne
@@ -128,10 +116,6 @@ def construirePlateauDiamant() -> list:
     Fonction créant le plateau type Diamant
     :return: le plateau type Diamant
     """
-    bille = dict()
-    bille[CONST.PROPERTY] = CONST.PEG
-    billeVide = dict()
-    billeVide[CONST.PROPERTY] = CONST.EMPTY
     plateau = []
     taillePlateau = 9
     centre = taillePlateau // 2
@@ -141,9 +125,9 @@ def construirePlateauDiamant() -> list:
         for j in range(taillePlateau):
 
             if i == 4 and j == 4 :
-                ligne.append(billeVide)
+                ligne.append(construireVide())
             elif abs(centre-i) + abs(centre-j) <= centre:
-                ligne.append(bille)
+                ligne.append(construireBille())
             else :
                 ligne.append(None)
 
@@ -157,10 +141,6 @@ def construirePlateauEurope() -> list:
     Fonction créant le plateau type Europe
     :return: le plateau type Europe
     """
-    bille = dict()
-    bille[CONST.PROPERTY] = CONST.PEG
-    billeVide = dict()
-    billeVide[CONST.PROPERTY] = CONST.EMPTY
     plateau = []
     taillePlateau = 7
 
@@ -170,9 +150,9 @@ def construirePlateauEurope() -> list:
             if (i == 0 and (j < 2 or j > 4)) or (i == 1  and (j == 0 or j == 6)) or (i == 5  and (j == 0 or j == 6)) or (i == 6 and (j < 2 or j > 4)) or (i == 6 and j > 4):
                 ligne.append(None)
             elif i == 2 and j == 3 :
-                ligne.append(billeVide)
+                ligne.append(construireVide())
             else :
-                ligne.append(bille)
+                ligne.append(construireBille())
         plateau.append(ligne)
 
     return plateau

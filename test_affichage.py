@@ -1,4 +1,4 @@
 from Model.Plateau import *
 
-plateau_test = construirePlateauAllemand()
+plateau_test = construirePlateauAnglais()
 afficherPlateau(plateau_test)
