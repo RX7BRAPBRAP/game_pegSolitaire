@@ -49,3 +49,18 @@ def type_deplacement(dep: dict) -> bool:
     return True
 
 
+def construireDeplacement(couple: tuple[tuple[int, int], str], position: dict, lst: list[tuple[int, int], str]) -> dict:
+
+    if not type_couple(couple) :
+        raise TypeError("construireDeplacement : le premier paramètre n’est pas un couple")
+    if not type_position(position) :
+        raise TypeError("construireDeplacement : le second paramètre n’est pas un couple")
+    if not type_couple(lst[0]) and type(lst) is not list :
+       raise TypeError("construireDeplacement : le troisème paramètre n’est pas une liste de couples")
+
+    deplacement = dict()
+    deplacement[CONST.SRC] = couple
+    deplacement[CONST.DST] = position
+    deplacement[CONST.RM_LST] = lst
+
+    return deplacement
