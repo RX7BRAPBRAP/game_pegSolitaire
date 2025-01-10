@@ -105,8 +105,9 @@ def getColonnePosition(position: dict) -> int :
 def positionToTuple(position: dict) -> tuple :
     """
     Fonction qui transforme une position en tuple
-    :param position:
-    :return:
+    :param position: position que l'on veut transformer en tuple
+    :return: un tuple de position
+    :raise TypeError: vérifie que le paramètre est une position
     """
 
     if not type_position(position) :
@@ -118,8 +119,9 @@ def positionToTuple(position: dict) -> tuple :
 def tupleToPosition(pos: tuple) -> dict:
     """
     Fonction qui transforme un tuple en position
-    :param position:
-    :return:
+    :param pos: tuple que l'on veut transformer en position
+    :return: un dictionnaire de position
+    :raise TypeError: vérifie que le paramètre est un tuple
     """
     if not type_tuple_position(pos) :
         raise TypeError("tupleToPosition : Le paramètre ne correspond pas à une position")
