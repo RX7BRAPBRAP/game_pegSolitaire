@@ -183,7 +183,7 @@ def getDimensionsPlateau(plateau: list) -> tuple[int, int] :
     :param plateau: plateau dont on veut connaitre les dimensions
     :return: nombre de lignes et de colonnes du plateau
     """
-    if type_plateau(plateau) is False :
+    if not type_plateau(plateau) :
         raise TypeError("getDimensionsPlateau : le paramètre n’est pas un plateau")
 
     nbLignes = len(plateau)
@@ -225,9 +225,9 @@ def getPropertyPlateau(plateau: list, position: dict) -> str :
 
 def afficherPlateau(plateau: list)  -> None :
     """
-    Fonction permettant de
-    :param plateau:
-    :return:
+    Fonction permettant d'afficher visuellement les plateaux
+    :param plateau: plateau à afficher
+    :return: None
     """
     listeLettres = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I']
 
