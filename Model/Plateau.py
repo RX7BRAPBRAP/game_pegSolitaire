@@ -133,25 +133,20 @@ def construirePlateauDiamant() -> list:
     billeVide = dict()
     billeVide[CONST.PROPERTY] = CONST.EMPTY
     plateau = []
-    nbBilleAjouter = 1
     taillePlateau = 9
-
+    centre = taillePlateau // 2
 
     for i in range(taillePlateau):
         ligne = []
-        if i == 4:
-            ligne.extend([bille] * (nbBilleAjouter // 2))
-            ligne.append(billeVide)
-            ligne.extend([bille] * (nbBilleAjouter // 2))
-        else:
-            ligne.extend([None] * ((taillePlateau - nbBilleAjouter) // 2))
-            ligne.extend([bille] * (nbBilleAjouter))
-            ligne.extend([None] * ((taillePlateau - nbBilleAjouter) // 2))
+        for j in range(taillePlateau):
 
-        if i < 4:
-            nbBilleAjouter += 2
-        elif i >= 4:
-            nbBilleAjouter -= 2
+            if i == 4 and j == 4 :
+                ligne.append(billeVide)
+            elif abs(centre-i) + abs(centre-j) <= centre:
+                ligne.append(bille)
+            else :
+                ligne.append(None)
+
         plateau.append(ligne)
 
     return plateau
@@ -167,24 +162,17 @@ def construirePlateauEurope() -> list:
     billeVide = dict()
     billeVide[CONST.PROPERTY] = CONST.EMPTY
     plateau = []
-    nbBilleAjouter = 3
     taillePlateau = 7
 
     for i in range(taillePlateau):
         ligne = []
-        if i == 2:
-            ligne.extend([bille] * (nbBilleAjouter // 2))
-            ligne.append(billeVide)
-            ligne.extend([bille] * (nbBilleAjouter // 2))
-        else:
-            ligne.extend([None] * ((taillePlateau - nbBilleAjouter) // 2))
-            ligne.extend([bille] * nbBilleAjouter)
-            ligne.extend([None] * ((taillePlateau - nbBilleAjouter) // 2))
-
-        if i < 3:
-            nbBilleAjouter += 2
-        elif i >= 3:
-            nbBilleAjouter -= 2
+        for j in range(taillePlateau):
+            if (i == 0 and (j < 2 or j > 4)) or (i == 1  and (j == 0 or j == 6)) or (i == 5  and (j == 0 or j == 6)) or (i == 6 and (j < 2 or j > 4)) or (i == 6 and j > 4):
+                ligne.append(None)
+            elif i == 2 and j == 3 :
+                ligne.append(billeVide)
+            else :
+                ligne.append(bille)
         plateau.append(ligne)
 
     return plateau
@@ -197,7 +185,6 @@ def getDimensionsPlateau(plateau: list) -> tuple[int, int] :
     """
     if type_plateau(plateau) is False :
         raise TypeError("getDimensionsPlateau : le paramètre n’est pas un plateau")
-
 
     nbLignes = len(plateau)
     nbColonnes = len(plateau[0])
@@ -225,9 +212,9 @@ def verifierPositionPlateau(plateau: list, position: dict)-> bool:
 def getPropertyPlateau(plateau: list, position: dict) -> str :
     """
     Fonction qui retourne la propriete de la position sur le plateau
-    :param plateau:
-    :param position:
-    :return:
+    :param plateau: plateau sur lequel on veut verifier la propriété d'une bille
+    :param position: position pour laquelle on veut connaitre la proprété de la bille
+    :return: la propriété de la position sur le plateau
     """
 
     if not verifierPositionPlateau(plateau, position) :
@@ -237,6 +224,11 @@ def getPropertyPlateau(plateau: list, position: dict) -> str :
 
 
 def afficherPlateau(plateau: list)  -> None :
+    """
+    Fonction permettant de
+    :param plateau:
+    :return:
+    """
     listeLettres = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I']
 
     for i in range(len(plateau)) :
