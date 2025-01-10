@@ -84,7 +84,7 @@ def getNomJeu(jeu: dict) -> str :
         raise TypeError("getNomJeu : Le paramètre ne représente pas un jeu")
     return jeu[CONST.NAME]
 
-def getCentreJeu(jeu: dict) -> str :
+def getCentreJeu(jeu: dict) -> dict :
     """
     Fonction permettant de récupérer la position du centre du jeu
     :param jeu: jeu dont on veut connaitre la position du centre du jeu
@@ -94,7 +94,7 @@ def getCentreJeu(jeu: dict) -> str :
         raise TypeError("getCentreJeu : Le paramètre ne représente pas un jeu")
     return jeu[CONST.CENTER]
 
-def getPlateauJeu(jeu: dict) -> str :
+def getPlateauJeu(jeu: dict) -> dict :
     """
     Fonction permettant de récupérer le plateau du jeu
     :param jeu: jeu dont on veut connaitre la disposition du plateau
