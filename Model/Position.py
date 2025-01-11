@@ -104,7 +104,7 @@ def getColonnePosition(position: dict) -> int :
     return ncol
 
 
-def positionToTuple(position: dict) -> tuple :
+def positionToTuple(position: dict[str, int]) -> tuple[int,int] :
     """
     Fonction qui transforme une position en tuple
     :param position: position que l'on veut transformer en tuple
@@ -119,7 +119,7 @@ def positionToTuple(position: dict) -> tuple :
     return position[CONST.NLINE], position[CONST.NCOL]
 
 
-def tupleToPosition(pos: tuple) -> dict:
+def tupleToPosition(pos: tuple[int,int]) -> dict[str, int]:
     """
     Fonction qui transforme un tuple en position
     :param pos: tuple que l'on veut transformer en position
