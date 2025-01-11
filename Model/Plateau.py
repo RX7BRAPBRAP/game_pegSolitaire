@@ -248,10 +248,10 @@ def getBillePlateau(plateau: list[list[dict[str, str] | None]], position: dict[s
     return plateau[position[CONST.NLINE]][position[CONST.NCOL]]
 
 # pour tests fonctions
-plateau = construirePlateauEurope()
-afficherPlateau(plateau)
-position = {CONST.NLINE: 0, CONST.NCOL: 2}
-print("\n")
+#plateau = construirePlateauEurope()
+#afficherPlateau(plateau)
+#position = {CONST.NLINE: 0, CONST.NCOL: 2}
+#print("\n")
 #print(getBillePlateau(plateau, position))
 
 
@@ -335,6 +335,34 @@ def viderPositionPlateau(plateau: list[list[dict[str, str] | None]],position: di
 #viderPositionPlateau(plateau, position)
 #afficherPlateau(plateau)
 
-def getDeplacementPlateau(plateaulist[list[dict[str, str] | None]], position: dict[str,int], position: dict[str,int]) -> None :
+def getDeplacementPlateau(plateau : list[list[dict[str, str] | None]], source: dict[str,int], destination: dict[str,int]) -> None :
 
-    return None
+    deplacement = None
+
+    if not verifierPositionPlateau(plateau, source) :
+        raise ValueError("getDeplacementPlateau : la source est en dehors du plateau")
+    if not verifierPositionPlateau(plateau, destination):
+        raise ValueError("getDeplacementPlateau : la destination est en dehors du plateau")
+
+    if isBillePlateau(plateau, source) :
+        #print("source est bille")
+        if isPositionVidePlateau(plateau, destination) :
+            #print("destination est vide")
+            if source[CONST.NLINE] == destination[CONST.NLINE] or source[CONST.NCOL] == destination[CONST.NCOL] :
+                #print("sur la même ligne ou colonne")
+                if source[CONST.NLINE]-destination[CONST.NLINE] == 2 or source[CONST.NLINE]-destination[CONST.NLINE] == -2 or source[CONST.NCOL]-destination[CONST.NCOL] == 2 or source[CONST.NCOL]-destination[CONST.NCOL] == -2 :
+                    #print("vérif OK")
+                    if [CONST.NLINE] == destination[CONST.NLINE] :
+                    deplacement = construireDeplacement(plateau, source, destination)
+
+
+    return deplacement
+
+
+
+plateau = construirePlateauEurope()
+afficherPlateau(plateau)
+print("\n")
+source = {CONST.NLINE:0, CONST.NCOL:3}
+destination = {CONST.NLINE:2, CONST.NCOL:3}
+getDeplacementPlateau(plateau,source,destination)
