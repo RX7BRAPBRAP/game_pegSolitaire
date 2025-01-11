@@ -49,18 +49,45 @@ def type_deplacement(dep: dict) -> bool:
     return True
 
 
-def construireDeplacement(couple: tuple[tuple[int, int], str], position: dict, lst: list[tuple[int, int], str]) -> dict:
+def construireDeplacement(source: tuple[tuple[int, int], str], destination: dict[str,int], billesSuppr: list[tuple[tuple[int, int], str]]) -> dict:
 
-    if not type_couple(couple) :
+    if not type_couple(source) :
         raise TypeError("construireDeplacement : le premier paramètre n’est pas un couple")
-    if not type_position(position) :
-        raise TypeError("construireDeplacement : le second paramètre n’est pas un couple")
-    if not type_couple(lst[0]) and type(lst) is not list :
+    if not type_position(destination) :
+        raise TypeError("construireDeplacement : le second paramètre n’est pas une position")
+    if type(billesSuppr) is not list or not billesSuppr or not all(type_couple(item) for item in billesSuppr) :
        raise TypeError("construireDeplacement : le troisème paramètre n’est pas une liste de couples")
 
     deplacement = dict()
-    deplacement[CONST.SRC] = couple
-    deplacement[CONST.DST] = position
-    deplacement[CONST.RM_LST] = lst
+    deplacement[CONST.SRC] = source
+    deplacement[CONST.DST] = positionToTuple(destination)
+    deplacement[CONST.RM_LST] = billesSuppr
 
     return deplacement
+
+
+def getSourcePositionDeplacement(deplacement: dict) -> dict :
+
+    if not type_deplacement(deplacement) :
+        raise TypeError("getSourcePositionDeplacement : le paramètre n’est pas un déplacement")
+
+
+    return deplacement[CONST.SRC]
+
+
+def getDestinationPositionDeplacement(deplacement: dict) -> dict :
+
+    if not type_deplacement(deplacement) :
+        raise TypeError("getDestinationPositionDeplacement : le paramètre n’est pas un déplacement")
+
+
+    return deplacement[CONST.DST]
+
+
+def getListePositionDeplacement(deplacement: dict) -> dict :
+
+    if not type_deplacement(deplacement) :
+        raise TypeError("getDestinationPositionDeplacement : le paramètre n’est pas un déplacement")
+
+
+    return deplacement[CONST.RM_LST]
