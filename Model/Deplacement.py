@@ -50,6 +50,16 @@ def type_deplacement(dep: dict) -> bool:
 
 
 def construireDeplacement(source: tuple[tuple[int, int], str], destination: dict[str,int], billesSuppr: list[tuple[tuple[int, int], str]]) -> dict:
+    """
+    Fonciton qui construit un dictionnaire représentant un déplacement
+    :param source: représente la bille à déplacer
+    :param destination: la position finale de la bille à déplacer
+    :param billesSuppr: la liste des billes à supprimer après le déplacement
+    :raise TypeError : vérifie que le premier paramètre est un couple
+    :raise TypeError : vérifie que le second paramètre est une position
+    :raise TypeError : vérifie que le troisième paramètre est une liste contenant des couples et est non vide
+    :return: un dictionnaire contenant la source, la destination et la liste des billes à supprimer
+    """
 
     if not type_couple(source) :
         raise TypeError("construireDeplacement : le premier paramètre n’est pas un couple")
@@ -67,6 +77,12 @@ def construireDeplacement(source: tuple[tuple[int, int], str], destination: dict
 
 
 def getSourcePositionDeplacement(deplacement: dict) -> dict :
+    """
+    Fonction qui renvoie la position initiale de la bille
+    :param deplacement: deplacement de la bille
+    :raise TypeError: vérifie que le paramètre est bien un déplacement
+    :return: les coordonnées de la bille à déplacer
+    """
 
     if not type_deplacement(deplacement) :
         raise TypeError("getSourcePositionDeplacement : le paramètre n’est pas un déplacement")
@@ -78,6 +94,12 @@ def getSourcePositionDeplacement(deplacement: dict) -> dict :
 
 
 def getDestinationPositionDeplacement(deplacement: dict) -> dict :
+    """
+    Fonction qui renvoie la position finale de la bille
+    :param deplacement: deplacement de la bille
+    :raise TypeError: vérifie que le paramètre est bien un déplacement
+    :return: les coordonnées de la destination de la bille
+    """
 
     if not type_deplacement(deplacement) :
         raise TypeError("getDestinationPositionDeplacement : le paramètre n’est pas un déplacement")
@@ -86,7 +108,12 @@ def getDestinationPositionDeplacement(deplacement: dict) -> dict :
 
 
 def getListePositionDeplacement(deplacement: dict) -> dict :
-
+    """
+    Fonction qui renvoie la liste des billes à supprimer
+    :param deplacement: deplacement de la bille
+    :raise TypeError: vérifie que le paramètre est bien un déplacement
+    :return: la liste des billes à supprimer
+    """
     if not type_deplacement(deplacement) :
         raise TypeError("getDestinationPositionDeplacement : le paramètre n’est pas un déplacement")
 
