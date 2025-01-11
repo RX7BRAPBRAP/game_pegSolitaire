@@ -70,9 +70,11 @@ def getSourcePositionDeplacement(deplacement: dict) -> dict :
 
     if not type_deplacement(deplacement) :
         raise TypeError("getSourcePositionDeplacement : le paramètre n’est pas un déplacement")
+    position = dict()
+    position[CONST.NLINE] = deplacement[CONST.SRC][0][0]
+    position[CONST.NCOL] = deplacement[CONST.SRC][0][1]
 
-
-    return deplacement[CONST.SRC]
+    return position
 
 
 def getDestinationPositionDeplacement(deplacement: dict) -> dict :
@@ -80,14 +82,12 @@ def getDestinationPositionDeplacement(deplacement: dict) -> dict :
     if not type_deplacement(deplacement) :
         raise TypeError("getDestinationPositionDeplacement : le paramètre n’est pas un déplacement")
 
-
-    return deplacement[CONST.DST]
+    return tupleToPosition(deplacement[CONST.DST])
 
 
 def getListePositionDeplacement(deplacement: dict) -> dict :
 
     if not type_deplacement(deplacement) :
         raise TypeError("getDestinationPositionDeplacement : le paramètre n’est pas un déplacement")
-
 
     return deplacement[CONST.RM_LST]
