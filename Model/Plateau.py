@@ -228,3 +228,113 @@ def afficherPlateau(plateau: list)  -> None :
         print(n+1, end = ' ')
 
     return None
+
+
+def getBillePlateau(plateau: list[list[dict[str, str] | None]], position: dict[str,int]) -> dict[str,str]:
+    """
+    Fonction qui récupère la bille situé à une position donnée sur le plateau
+    :param plateau: terrain de jeu
+    :param position: dictionnaire contenant les coordonnées de la case ciblée
+    :raise ValueError: vérifie que la position existe
+    :raise ValueError: vérifie que la position contient une bille
+    :return: la bille située à la position donnée
+    """
+    if not verifierPositionPlateau(plateau, position) :
+        raise ValueError("getBillePlateau : La position est en dehors du plateau")
+
+    if plateau[position[CONST.NLINE]][position[CONST.NCOL]][CONST.PROPERTY] == CONST.EMPTY :
+        raise ValueError("getBillePlateau : Il n’y pas de bille en position donnée")
+
+    return plateau[position[CONST.NLINE]][position[CONST.NCOL]]
+
+# pour tests fonctions
+plateau = construirePlateauEurope()
+afficherPlateau(plateau)
+position = {CONST.NLINE: 0, CONST.NCOL: 2}
+print("\n")
+#print(getBillePlateau(plateau, position))
+
+
+def setBillePlateau(plateau: list[list[dict[str, str] |None]], position: dict[str,int], bille: dict[str,str]) -> dict[str,str]:
+    """
+    Fonction place ou met à jour une bille à une postion donnée sur le plateau
+    :param plateau: terrain de jeu
+    :param position: dictionnaire contenant les coordonnées de la case ciblée
+    :param bille: la valeur à appliquer
+    :return: la position avant le changement
+    """
+    if not verifierPositionPlateau(plateau, position) :
+        raise ValueError("getBillePlateau : La position est en dehors du plateau")
+
+    billeRemplace = plateau[position[CONST.NLINE]][position[CONST.NCOL]].copy()
+    plateau[position[CONST.NLINE]][position[CONST.NCOL]][CONST.PROPERTY] = bille[CONST.PROPERTY]
+
+    return billeRemplace
+
+#test
+#print(setBillePlateau(plateau, position, construireVide()))
+#afficherPlateau(plateau)
+#print("\n")
+
+
+
+def isBillePlateau(plateau: list[list[dict[str, str] | None]], position: dict[str,int]) -> bool:
+    """
+    Fonction vérifie s'il y a une bille présente à la position donnée sur le plateau
+    :param plateau: terrain de jeu
+    :param position: dictionnaire contenant les coordonnées de la case ciblée
+    :raise TypeError: vérifie que le premier paramètre est un plateau
+    :raise TypeError: vérifie que le second paramètre est une position
+    :return: True si la case contient une bille, False sinon
+    """
+    if not type_plateau(plateau) :
+        raise TypeError("isBillePlateau : Le premier paramètre n'est pas un plateau")
+
+    if not type_position(position) :
+        raise TypeError("isBillePlateau : Le deuxième paramètre n'est pas une position")
+
+    return not plateau[position[CONST.NLINE]][position[CONST.NCOL]] == construireVide()
+
+
+#test
+#print(isBillePlateau(plateau, position))
+#afficherPlateau(plateau)
+
+def isPositionVidePlateau(plateau: list[list[dict[str, str] | None]], position:dict[str,int]) -> bool:
+    """
+    Fonction vérifie s'il y a une "bille vide" présente à la position donnée sur le plateau
+    :param plateau: terrain de jeu
+    :param position: dictionnaire contenant les coordonnées de la case ciblée
+    :raise ValueError: vérifie que la position existe
+    :return: True si la case contient une "bille vide", False sinon
+    """
+    if not verifierPositionPlateau(plateau, position):
+        raise ValueError("isPositionVidePlateau : La position est en dehors du plateau")
+
+    return plateau[position[CONST.NLINE]][position[CONST.NCOL]] == construireVide()
+
+#test
+#print(isPositionVidePlateau(plateau, position))
+#afficherPlateau(plateau)
+
+def viderPositionPlateau(plateau: list[list[dict[str, str] | None]],position: dict[str,int]) -> None:
+    """
+    Fonction qui vide la position spécifiée
+    :param plateau: terrain de jeu
+    :param position: dictionnaire contenant les coordonnées de la case ciblée
+    :raise ValueError: vérifie que la position existe
+    :return: rien
+    """
+    if not verifierPositionPlateau(plateau, position) :
+        raise ValueError("viderPositionPlateau : La position est en dehors du plateau")
+
+    plateau[position[CONST.NLINE]][position[CONST.NCOL]] = construireVide()
+
+    return None
+
+#viderPositionPlateau(plateau, position)
+#afficherPlateau(plateau)
+
+def getDeplacementPlateau(plateaulist[list[dict[str, str] | None]], position: dict[str,int], position: dict[str,int]) -> None :
+
+    return None
