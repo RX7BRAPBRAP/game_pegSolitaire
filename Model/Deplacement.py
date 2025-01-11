@@ -107,7 +107,7 @@ def getDestinationPositionDeplacement(deplacement: dict) -> dict :
     return tupleToPosition(deplacement[CONST.DST])
 
 
-def getListePositionDeplacement(deplacement: dict) -> dict :
+def getListePositionsAsupprimerDeplacement(deplacement: dict) -> dict :
     """
     Fonction qui renvoie la liste des billes à supprimer
     :param deplacement: deplacement de la bille
