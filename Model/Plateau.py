@@ -403,7 +403,11 @@ def construireDeplacement_sub(plateau: list[list[dict[str, str] | None]], source
     liste = []
     liste2 = []
     nePasAjouterPremiereBille = True
-    
+    #joue le coup temporairement pour éviter la suppression adjacentes au départ de la bille
+    setBillePlateau(plateau, destination, getBillePlateau(plateau, source))
+    viderPositionPlateau(plateau, source)
+
+
     if source[CONST.NLINE] == destination[CONST.NLINE]:
         for i in range(source[CONST.NCOL], destination[CONST.NCOL],
                        1 if source[CONST.NCOL] < destination[CONST.NCOL] else -1):
@@ -419,6 +423,9 @@ def construireDeplacement_sub(plateau: list[list[dict[str, str] | None]], source
                 nePasAjouterPremiereBille = False
                 continue
             liste = ajouterSuppressionListe(plateau, liste, i, source[CONST.NCOL], liste2)
+    #coup
+    setBillePlateau(plateau, source, getBillePlateau(plateau, destination))
+    viderPositionPlateau(plateau, destination)
 
     if (checkListe(liste)):
         return construireDeplacement(
