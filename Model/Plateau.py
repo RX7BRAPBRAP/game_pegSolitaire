@@ -336,6 +336,13 @@ def viderPositionPlateau(plateau: list[list[dict[str, str] | None]],position: di
 #afficherPlateau(plateau)
 
 def construireDeplacement_sub(plateau: list[list[dict[str, str] | None]], source: dict[str,int], destination: dict[str,int]) -> list:
+    """
+    Fonction créant la liste des billes à supprimer et le déplacement en fonction de la validité du deplacement
+    :param plateau: terrain de jeu
+    :param source: position de départ
+    :param destination: position d'arrivée
+    :return: le deplacement à effectué sinon rien
+    """
     liste = []
     if source[CONST.NLINE] == destination[CONST.NLINE] :
         for i in range(source[CONST.NCOL], destination[CONST.NCOL], 1 if source[CONST.NCOL] < destination[CONST.NCOL] else -1):
@@ -355,7 +362,15 @@ def construireDeplacement_sub(plateau: list[list[dict[str, str] | None]], source
 
 
 def getDeplacementPlateau(plateau : list[list[dict[str, str] | None]], source: dict[str,int], destination: dict[str,int]) -> None :
-
+    """
+    Fcontion générant un déplacement valide d'une bille
+    :param plateau: terrain de jeu
+    :param source: position de départ de la bille
+    :param destination: position d'arrivée de la bille
+    :raise TypeError: vérifie que la source est une position valide
+    :raise TypeError: vérifie que la destination est une position valide
+    :return: retourne le deplacement si valide sinon rien
+    """
     if not verifierPositionPlateau(plateau, source) :
         raise ValueError("getDeplacementPlateau : la source est en dehors du plateau")
     if not verifierPositionPlateau(plateau, destination):
@@ -381,7 +396,12 @@ def getDeplacementPlateau(plateau : list[list[dict[str, str] | None]], source: d
 # getDeplacementPlateau(plateau,source,destination)
 
 def appliquerDeplacementPlateau(plateau: list[list[dict[str, str] | None]], deplacement: dict) -> None :
-
+    """
+    Fonction appliquant le deplacement d'une bille
+    :param plateau: terrain de jeu
+    :param deplacement: deplacement de la bille
+    :return: None
+    """
     contenu = getBillePlateau(plateau, getSourcePositionDeplacement(deplacement))
     viderPositionPlateau(plateau, getSourcePositionDeplacement(deplacement))
     setBillePlateau(plateau, getDestinationPositionDeplacement(deplacement), contenu)
@@ -392,5 +412,18 @@ def appliquerDeplacementPlateau(plateau: list[list[dict[str, str] | None]], depl
 
     return None
 
-#def annulerDeplacementPlateau(plateau: list[list[dict[str, str] | None]], deplacement: dict) -> None :
+def annulerDeplacementPlateau(plateau: list[list[dict[str, str] | None]], deplacement: dict) -> None :
+    """
+    Fonction restaurant le déplacement précédent en pressant la touche 'u'
+    :param plateau: terrrain de jeu
+    :param deplacement: dictionnaire du deplacement effectué
+    :return: rien
+    """
+
+    for i in getListePositionsAsupprimerDeplacement(deplacement):
+        setBillePlateau(plateau, getPositionCouple(i), getBilleCouple(i))
+    viderPositionPlateau(plateau, getDestinationPositionDeplacement(deplacement))
+    setBillePlateau(plateau, getSourcePositionDeplacement(deplacement), construireBille())
+    return None
+
 
