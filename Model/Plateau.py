@@ -186,7 +186,7 @@ def verifierPositionPlateau(plateau: list, position: dict)-> bool:
         raise TypeError("verifierPositionPlateau : le second paramètre n’est pas une position")
 
     nbligne, nbcolonne = getDimensionsPlateau(plateau)
-    return position[CONST.NLINE] >= 0 and position[CONST.NLINE] < nbligne and position[CONST.NCOL] >= 0 and position[CONST.NCOL] < nbcolonne and plateau[position[CONST.NLINE]][position[CONST.NCOL]] != None
+    return position[CONST.NLINE] >= 0 and position[CONST.NLINE] < nbligne and position[CONST.NCOL] >= 0 and position[CONST.NCOL] < nbcolonne and (plateau[position[CONST.NLINE]][position[CONST.NCOL]] != None)
 
 
 def getPropertyPlateau(plateau: list, position: dict) -> str :
@@ -406,9 +406,8 @@ def appliquerDeplacementPlateau(plateau: list[list[dict[str, str] | None]], depl
     viderPositionPlateau(plateau, getSourcePositionDeplacement(deplacement))
     setBillePlateau(plateau, getDestinationPositionDeplacement(deplacement), contenu)
 
-    for i in getListePositionsAsupprimerDeplacement(deplacement):
-        position, contenu = i
-        viderPositionPlateau(plateau, tupleToPosition(position))
+    for i in getListePositionsASupprimerDeplacement(deplacement):
+        viderPositionPlateau(plateau, i)
 
     return None
 
@@ -420,10 +419,25 @@ def annulerDeplacementPlateau(plateau: list[list[dict[str, str] | None]], deplac
     :return: rien
     """
 
-    for i in getListePositionsAsupprimerDeplacement(deplacement):
-        setBillePlateau(plateau, getPositionCouple(i), getBilleCouple(i))
+    for i in getListePositionsASupprimerDeplacement(deplacement):
+        setBillePlateau(plateau, i, construireBille())
     viderPositionPlateau(plateau, getDestinationPositionDeplacement(deplacement))
     setBillePlateau(plateau, getSourcePositionDeplacement(deplacement), construireBille())
     return None
 
 
+def chercherDeplacementsPlateau(plateau: list[list[dict[str, str] | None]]) -> list :
+    deplacementPossible = []
+
+    directions = [(0,-2), (0,2), (-2,0), (2,0)]
+    nbligne, nbcolonne = getDimensionsPlateau(plateau)
+    for i in range(nbligne):
+        for j in range(nbcolonne):
+            if verifierPositionPlateau(plateau,{CONST.NLINE:i,CONST.NCOL:j})\
+                    and getPropertyPlateau(plateau, {CONST.NLINE:i, CONST.NCOL:j}) == CONST.PEG:
+                for n, b in directions :
+                    if verifierPositionPlateau(plateau,{CONST.NLINE:i+n, CONST.NCOL:j+b})\
+                            and getDeplacementPlateau(plateau, {CONST.NLINE:i, CONST.NCOL:j}, {CONST.NLINE:i+n, CONST.NCOL:j+b}) != None :
+                        deplacementPossible.append(getDeplacementPlateau(plateau, {CONST.NLINE:i, CONST.NCOL:j}, {CONST.NLINE:i+n, CONST.NCOL:j+b}))
+
+    return deplacementPossible
