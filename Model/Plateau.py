@@ -1,5 +1,7 @@
 from random import random, shuffle
 
+from jinja2.nodes import Const
+
 from Model.Deplacement import *
 from Model.Position import *
 from Model.debug import debug
@@ -61,7 +63,7 @@ Fonction créant le plateau type Anglais
             elif i == 3 and j == 3:
                 col.append(construireVide())
             else:
-                col.append(construireBille(CONST.THREE))
+                col.append(construireBille())
         ligne.append(col)
 
     return ligne
@@ -259,7 +261,8 @@ def getBillePlateau(plateau: list[list[dict[str, str] | None]], position: dict[s
 # print(getBillePlateau(plateau, position))
 
 
-def setBillePlateau(plateau: list[list[dict[str, str] | None]], position: dict[str, int], bille: dict[str, str]) -> dict[str, str]:
+def setBillePlateau(plateau: list[list[dict[str, str] | None]], position: dict[str, int], bille: dict[str, str]) -> \
+        dict[str, str]:
     """
     Fonction place ou met à jour une bille à une postion donnée sur le plateau
     :param plateau: terrain de jeu
@@ -338,7 +341,43 @@ def viderPositionPlateau(plateau: list[list[dict[str, str] | None]], position: d
     return None
 
 
-def checkListe(liste: list) -> bool :
+def ajouterSuppressionListe(plateau: list[list[dict[str, str] | None]], liste: list, i: int, j: int, liste2) -> list:
+    """
+    Fonction récursive permettant d'ajouter les billes adjacentes aux billes spéciales à supprimer à la liste de bille à supprimer
+    :param plateau: terrain de jeu
+    :param liste: billes à supprimer
+    :param i: ligne
+    :param j: colonne
+    :return: rajoute les billes adjacentes à supprimer
+    """
+    position = construirePosition(i, j)
+    if not verifierPositionPlateau(plateau, position):
+        return liste
+
+    prop = getPropertyPlateau(plateau, position)
+    liste2.append((i,j))
+
+    if (prop == CONST.EMPTY):
+        liste.append(construireCouple(position, construireVide()))
+    else:
+        liste.append(construireCouple(position, getBillePlateau(plateau, position)))
+
+    if prop == CONST.HORIZONTAL or prop == CONST.BOTH:
+        if (i, j - 1) not in liste2:
+            liste = ajouterSuppressionListe(plateau, liste, i, j - 1,liste2)
+        if (i, j + 1) not in liste2:
+            liste = ajouterSuppressionListe(plateau, liste, i, j + 1,liste2)
+
+    if prop == CONST.VERTICAL or prop == CONST.BOTH:
+        if (i+1,j) not in liste2:
+            liste = ajouterSuppressionListe(plateau, liste, i + 1, j,liste2)
+        if (i-1,j) not in liste2:
+            liste = ajouterSuppressionListe(plateau, liste, i - 1, j,liste2)
+
+    return liste
+
+
+def checkListe(liste: list) -> bool:
     """
     Fonction qui vérifie si la liste des éléments à retirer contient au moins 2 billes
     :param liste: liste des éléments à supprimer
@@ -347,11 +386,13 @@ def checkListe(liste: list) -> bool :
     cpt = 0
     for i in range(len(liste)):
         tuple, contenu = liste[i]
-        if contenu != CONST.EMPTY :
-            cpt+=1
-    return cpt >= 2
+        if contenu != CONST.EMPTY:
+            cpt += 1
+    return cpt >= 1
 
-def construireDeplacement_sub(plateau: list[list[dict[str, str] | None]], source: dict[str, int],destination: dict[str, int]) -> dict | None:
+
+def construireDeplacement_sub(plateau: list[list[dict[str, str] | None]], source: dict[str, int],
+                              destination: dict[str, int]) -> dict | None:
     """
     Fonction créant la liste des billes à supprimer et le déplacement en fonction de la validité du deplacement
     :param plateau: terrain de jeu
@@ -360,28 +401,31 @@ def construireDeplacement_sub(plateau: list[list[dict[str, str] | None]], source
     :return: le deplacement à effectué sinon rien
     """
     liste = []
+    liste2 = []
+    nePasAjouterPremiereBille = True
+    
     if source[CONST.NLINE] == destination[CONST.NLINE]:
         for i in range(source[CONST.NCOL], destination[CONST.NCOL],
                        1 if source[CONST.NCOL] < destination[CONST.NCOL] else -1):
-            prop = getPropertyPlateau(plateau, construirePosition(source[CONST.NLINE], i))
-            if prop == CONST.EMPTY:
-                liste.append(construireCouple(construirePosition(source[CONST.NLINE], i), construireVide()))
-            else:
-                liste.append(construireCouple(construirePosition(source[CONST.NLINE], i), getBillePlateau(plateau, construirePosition(source[CONST.NLINE], i))))
+            if nePasAjouterPremiereBille:
+                nePasAjouterPremiereBille = False
+                continue
+            liste = ajouterSuppressionListe(plateau, liste, source[CONST.NLINE], i, liste2)
 
     else:
         for i in range(source[CONST.NLINE], destination[CONST.NLINE],
                        1 if source[CONST.NLINE] < destination[CONST.NLINE] else -1):
-            prop = getPropertyPlateau(plateau, construirePosition(i, source[CONST.NCOL]))
-            if prop == CONST.EMPTY:
-                liste.append(construireCouple(construirePosition(i, source[CONST.NCOL]), construireVide()))
-            else:
-                liste.append(construireCouple(construirePosition(i, source[CONST.NCOL]), getBillePlateau(plateau, construirePosition(i, source[CONST.NCOL]))))
+            if nePasAjouterPremiereBille:
+                nePasAjouterPremiereBille = False
+                continue
+            liste = ajouterSuppressionListe(plateau, liste, i, source[CONST.NCOL], liste2)
 
     if (checkListe(liste)):
         return construireDeplacement(
-        (positionToTuple(source), plateau[source[CONST.NLINE]][source[CONST.NCOL]][CONST.PROPERTY]), destination, liste)
+            (positionToTuple(source), plateau[source[CONST.NLINE]][source[CONST.NCOL]][CONST.PROPERTY]), destination,
+            liste)
     return None
+
 
 def getMaxDeplacementPlateau(plateau: list[list[dict[str, str] | None]], source: dict[str, int]) -> int:
     """
@@ -390,15 +434,15 @@ def getMaxDeplacementPlateau(plateau: list[list[dict[str, str] | None]], source:
     :param source: bille à déplacer
     :return: nombre de cases à sauter possibles
     """
-    if getBillePlateau(plateau, source)[CONST.PROPERTY] == CONST.PEG:
-        return 2
-    elif getBillePlateau(plateau, source)[CONST.PROPERTY] == CONST.TWO:
+    if getBillePlateau(plateau, source)[CONST.PROPERTY] == CONST.TWO:
         return 3
     elif getBillePlateau(plateau, source)[CONST.PROPERTY] == CONST.THREE:
         return 4
-    raise ValueError("Valeur de bille inconnue")
+    return 2
 
-def getDeplacementPlateau(plateau: list[list[dict[str, str] | None]], source: dict[str, int], destination: dict[str, int]) -> list | None:
+
+def getDeplacementPlateau(plateau: list[list[dict[str, str] | None]], source: dict[str, int],
+                          destination: dict[str, int]) -> list | None:
     """
     Fcontion générant un déplacement valide d'une bille
     :param plateau: terrain de jeu
@@ -438,12 +482,11 @@ def appliquerDeplacementPlateau(plateau: list[list[dict[str, str] | None]], depl
     :return: None
     """
     contenu = getBillePlateau(plateau, getSourcePositionDeplacement(deplacement))
-    viderPositionPlateau(plateau, getSourcePositionDeplacement(deplacement))
     setBillePlateau(plateau, getDestinationPositionDeplacement(deplacement), contenu)
 
     for i in getListePositionsASupprimerDeplacement(deplacement):
         viderPositionPlateau(plateau, i)
-
+    viderPositionPlateau(plateau, getSourcePositionDeplacement(deplacement))
     return None
 
 
@@ -455,9 +498,11 @@ def annulerDeplacementPlateau(plateau: list[list[dict[str, str] | None]], deplac
     :return: rien
     """
     ListASuppr = deplacement[CONST.RM_LST]
-    for i in ListASuppr :
+    for i in ListASuppr:
         tuple, contenu = i
         setBillePlateau(plateau, tupleToPosition(tuple), construireBille(contenu))
+    tuple, contenu = deplacement[CONST.SRC]
+    setBillePlateau(plateau, tupleToPosition(tuple), construireBille(contenu))
     viderPositionPlateau(plateau, getDestinationPositionDeplacement(deplacement))
     return None
 
@@ -473,8 +518,9 @@ def getListeDeplacementPossible(plateau: list[list[dict[str, str] | None]], sour
     if getBillePlateau(plateau, source)[CONST.PROPERTY] == CONST.TWO:
         directions.extend([(0, -3), (0, 3), (-3, 0), (3, 0)])
     elif getBillePlateau(plateau, source)[CONST.PROPERTY] == CONST.THREE:
-        directions.extend([(0, -3), (0, 3), (-3, 0), (3, 0),(0, -4), (0, 4), (-4, 0), (4, 0)])
+        directions.extend([(0, -3), (0, 3), (-3, 0), (3, 0), (0, -4), (0, 4), (-4, 0), (4, 0)])
     return directions
+
 
 def chercherDeplacementsPlateau(plateau: list[list[dict[str, str] | None]]) -> list:
     """
@@ -489,7 +535,7 @@ def chercherDeplacementsPlateau(plateau: list[list[dict[str, str] | None]]) -> l
         for j in range(nbcolonne):
             if verifierPositionPlateau(plateau, {CONST.NLINE: i, CONST.NCOL: j}) \
                     and isBillePlateau(plateau, {CONST.NLINE: i, CONST.NCOL: j}):
-                directions = getListeDeplacementPossible(plateau,{CONST.NLINE: i, CONST.NCOL: j})
+                directions = getListeDeplacementPossible(plateau, {CONST.NLINE: i, CONST.NCOL: j})
                 for n, b in directions:
                     if verifierPositionPlateau(plateau, {CONST.NLINE: i + n, CONST.NCOL: j + b}) \
                             and getDeplacementPlateau(plateau, {CONST.NLINE: i, CONST.NCOL: j},
@@ -528,3 +574,97 @@ def getScorePlateau(plateau: list[list[dict[str, str] | None]], centre: dict[str
                 res = 0
 
     return res
+
+
+def getPositionBillesPlateau(plateau: list[list[dict[str, str] | None]]) -> list:
+    """
+    Fonction créant une liste de tuple des positions des billes "pleines"
+    :param plateau: terrain de jeu
+    :raise TypeError: vérifie que le paramètre est un plateau
+    :return: la liste des positions des billes
+    """
+    if not type_plateau(plateau):
+        raise TypeError("getPositionBillesPlateau : le paramètre n’est pas un plateau")
+
+    listeBillesPlateau = []
+    nblignes, nbcolonnes = getDimensionsPlateau(plateau)
+
+    for i in range(nblignes):
+        for j in range(nbcolonnes):
+            if verifierPositionPlateau(plateau, {CONST.NLINE: i, CONST.NCOL: j}) \
+                    and getPropertyPlateau(plateau, {CONST.NLINE: i, CONST.NCOL: j}) != CONST.EMPTY \
+                    and getPropertyPlateau(plateau, {CONST.NLINE: i, CONST.NCOL: j}) != CONST.NONE:
+                listeBillesPlateau.append((i, j))
+    return listeBillesPlateau
+
+
+def modifierPropertyPlateau(plateau: list[list[dict[str, str] | None]], listeTuple: list[tuple[int, int]], n: int, prop: str, supprAdjacent: bool) -> None:
+    """
+    Fonction qui modifie les billes du plateau en billes spéciales
+    :param plateau: terrain de jeu
+    :param listeTuple: liste des positions à modifier
+    :param n: nombre de billes à modifier
+    :param prop: la nouvelle propriété de la bille à appliquer
+    :param supprAdjacent: True supprime les positions de la listeTuple adjacent à la position de la liste selectionné pour éviter d'avoir des billes spéciales côte à côte
+    :return: rien
+    """
+    cpt = 0
+    while cpt < n and len(listeTuple) > 0:
+        position = tupleToPosition(listeTuple[-1])
+
+        setBillePlateau(plateau, position, {CONST.PROPERTY: prop})
+        toDel = listeTuple[-1]
+
+        if supprAdjacent:
+            liste = [(toDel[0] - 1, toDel[1]), (toDel[0] + 1, toDel[1]), (toDel[0], toDel[1] - 1),
+                     (toDel[0], toDel[1] + 1)]
+            for element in liste:
+                if element in listeTuple:
+                    listeTuple.remove(element)
+
+        listeTuple.remove(toDel)
+        cpt += 1
+
+    return None
+
+
+def setModeAvancePlateau(plateau: list[list[dict[str, str] | None]], mode: str, pourcentage: float) -> None:
+    """
+    Fonction permettant de mettre le mode choisi en place
+    :param plateau: terrain de jeu
+    :param mode: nom du mode choisi
+    :param pourcentage: pourcentage permettant de calculer le nombre de billes spéciales à intégrer au mode
+    :raise TypeError: vérifie que le premier paramètre est de type plateau
+    :raise TypeError: vérifie que le pourcentage est un float compris entre 0 et 1
+    :return: rien
+    """
+    if not type_plateau(plateau):
+        raise TypeError("setModeAvancePlateau : le premier paramètre n’est pas un plateau")
+
+    if not pourcentage < 1.0 and pourcentage > 0.0:
+        raise TypeError("setModeAvancePlateau : le troisième paramètre doit être un pourcentage compris entre 0 et 1")
+
+    p = random() * pourcentage
+
+    listePos = getPositionBillesPlateau(plateau)
+    shuffle(listePos)
+
+    n = round((len(listePos) * p), 0)
+
+    if mode == CONST.ADVANCED_1_MODE:
+        modifierPropertyPlateau(plateau, listePos, int(2 / 3 * n), CONST.TWO, True)
+        modifierPropertyPlateau(plateau, listePos, int(n / 3), CONST.THREE, True)
+
+    elif mode == CONST.ADVANCED_2_MODE:
+        modifierPropertyPlateau(plateau, listePos, int(2 / 5 * n), CONST.HORIZONTAL, True)
+        modifierPropertyPlateau(plateau, listePos, int(2 / 5 * n), CONST.VERTICAL, True)
+        modifierPropertyPlateau(plateau, listePos, int(1 / 5 * n), CONST.BOTH, True)
+
+    elif mode == CONST.FULL_ADVANCED_MODE:
+        modifierPropertyPlateau(plateau, listePos, int(10 / 30 * n), CONST.TWO, True)
+        modifierPropertyPlateau(plateau, listePos, int(5 / 30 * n), CONST.THREE, False)
+        modifierPropertyPlateau(plateau, listePos, int(6 / 30 * n), CONST.HORIZONTAL, False)
+        modifierPropertyPlateau(plateau, listePos, int(6 / 30 * n), CONST.VERTICAL, False)
+        modifierPropertyPlateau(plateau, listePos, int(3 / 30 * n), CONST.BOTH, False)
+
+    return None
