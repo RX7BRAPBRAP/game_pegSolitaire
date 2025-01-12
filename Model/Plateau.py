@@ -427,6 +427,11 @@ def annulerDeplacementPlateau(plateau: list[list[dict[str, str] | None]], deplac
 
 
 def chercherDeplacementsPlateau(plateau: list[list[dict[str, str] | None]]) -> list :
+    """
+    Fonction recherche tous les déplacements possibles des billes sur le plateau
+    :param plateau: terrain de jeu
+    :return: la liste des déplacements possibles
+    """
     deplacementPossible = []
 
     directions = [(0,-2), (0,2), (-2,0), (2,0)]
@@ -441,3 +446,26 @@ def chercherDeplacementsPlateau(plateau: list[list[dict[str, str] | None]]) -> l
                         deplacementPossible.append(getDeplacementPlateau(plateau, {CONST.NLINE:i, CONST.NCOL:j}, {CONST.NLINE:i+n, CONST.NCOL:j+b}))
 
     return deplacementPossible
+
+
+def getScorePlateau(plateau: list[list[dict[str, str] | None]], centre: dict[str, int] ) -> int :
+
+    if not type_plateau(plateau) :
+        raise TypeError("getScorePlateau : le premier paramètre n’est pas un plateau")
+
+    if not type_position(centre) :
+        raise TypeError("getScorePlateau : le second paramètre n’est pas une position")
+
+    res = 0
+    nbligne, nbcolonne = getDimensionsPlateau(plateau)
+    for i in range(nbligne) :
+        for j in range(nbcolonne) :
+            if verifierPositionPlateau(plateau,{CONST.NLINE:i,CONST.NCOL:j})\
+                    and getPropertyPlateau(plateau, {CONST.NLINE:i, CONST.NCOL:j}) == CONST.PEG:
+                res += abs(i-centre[CONST.NLINE]) + abs(j-centre[CONST.NCOL])
+
+    return res
+
+
+
+
