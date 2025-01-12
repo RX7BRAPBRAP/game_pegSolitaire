@@ -458,14 +458,19 @@ def getScorePlateau(plateau: list[list[dict[str, str] | None]], centre: dict[str
 
     res = 0
     nbligne, nbcolonne = getDimensionsPlateau(plateau)
+    compteur = 0
+
     for i in range(nbligne) :
         for j in range(nbcolonne) :
             if verifierPositionPlateau(plateau,{CONST.NLINE:i,CONST.NCOL:j})\
                     and getPropertyPlateau(plateau, {CONST.NLINE:i, CONST.NCOL:j}) == CONST.PEG:
                 res += abs(i-centre[CONST.NLINE]) + abs(j-centre[CONST.NCOL])
+                compteur += 1
+
+            if compteur == 1 and plateau[centre[CONST.NLINE]][centre[CONST.NCOL]] == CONST.PEG :
+                res = 0
+
 
     return res
-
-
 
 
