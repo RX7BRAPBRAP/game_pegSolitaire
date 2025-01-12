@@ -335,34 +335,62 @@ def viderPositionPlateau(plateau: list[list[dict[str, str] | None]],position: di
 #viderPositionPlateau(plateau, position)
 #afficherPlateau(plateau)
 
-def getDeplacementPlateau(plateau : list[list[dict[str, str] | None]], source: dict[str,int], destination: dict[str,int]) -> None :
+def construireDeplacement_sub(plateau: list[list[dict[str, str] | None]], source: dict[str,int], destination: dict[str,int]) -> list:
+    liste = []
+    if source[CONST.NLINE] == destination[CONST.NLINE] :
+        for i in range(source[CONST.NCOL], destination[CONST.NCOL], 1 if source[CONST.NCOL] < destination[CONST.NCOL] else -1):
+            prop = getPropertyPlateau(plateau,construirePosition(source[CONST.NLINE],i))
+            if (prop == CONST.EMPTY):
+                return None
+            liste.append(construireCouple(construirePosition(source[CONST.NLINE],i), construireBille()))
 
-    deplacement = None
+    else:
+        for i in range(source[CONST.NLINE], destination[CONST.NLINE], 1 if source[CONST.NLINE] < destination[CONST.NLINE] else -1):
+            prop = getPropertyPlateau(plateau,construirePosition(i, source[CONST.NCOL]))
+            if (prop == CONST.EMPTY):
+                return None
+            liste.append(construireCouple(construirePosition(i, source[CONST.NCOL]),construireBille()))
+
+    return construireDeplacement((positionToTuple(source), plateau[source[CONST.NLINE]][source[CONST.NCOL]][CONST.PROPERTY]), destination, liste)
+
+
+def getDeplacementPlateau(plateau : list[list[dict[str, str] | None]], source: dict[str,int], destination: dict[str,int]) -> None :
 
     if not verifierPositionPlateau(plateau, source) :
         raise ValueError("getDeplacementPlateau : la source est en dehors du plateau")
     if not verifierPositionPlateau(plateau, destination):
         raise ValueError("getDeplacementPlateau : la destination est en dehors du plateau")
 
-    if isBillePlateau(plateau, source) :
-        #print("source est bille")
-        if isPositionVidePlateau(plateau, destination) :
-            #print("destination est vide")
-            if source[CONST.NLINE] == destination[CONST.NLINE] or source[CONST.NCOL] == destination[CONST.NCOL] :
-                #print("sur la même ligne ou colonne")
-                if source[CONST.NLINE]-destination[CONST.NLINE] == 2 or source[CONST.NLINE]-destination[CONST.NLINE] == -2 or source[CONST.NCOL]-destination[CONST.NCOL] == 2 or source[CONST.NCOL]-destination[CONST.NCOL] == -2 :
-                    #print("vérif OK")
-                    if [CONST.NLINE] == destination[CONST.NLINE] :
-                    deplacement = construireDeplacement(plateau, source, destination)
+    if isBillePlateau(plateau, source) and isPositionVidePlateau(plateau, destination) :
+            if (source[CONST.NLINE] == destination[CONST.NLINE] and abs(source[CONST.NCOL]-destination[CONST.NCOL]) == 2)\
+                    or (source[CONST.NCOL] == destination[CONST.NCOL] and abs(source[CONST.NLINE]-destination[CONST.NLINE]) == 2):
 
+                return construireDeplacement_sub(plateau, source, destination)
 
-    return deplacement
+            else :
+                print("deplacement impossible, vérifier si vous ne déplacez pas diagonalement")
+                return None
 
 
 
-plateau = construirePlateauEurope()
-afficherPlateau(plateau)
-print("\n")
-source = {CONST.NLINE:0, CONST.NCOL:3}
-destination = {CONST.NLINE:2, CONST.NCOL:3}
-getDeplacementPlateau(plateau,source,destination)
+# plateau = construirePlateauEurope()
+# afficherPlateau(plateau)
+# print("\n")
+# source = {CONST.NLINE:0, CONST.NCOL:3}
+# destination = {CONST.NLINE:2, CONST.NCOL:3}
+# getDeplacementPlateau(plateau,source,destination)
+
+def appliquerDeplacementPlateau(plateau: list[list[dict[str, str] | None]], deplacement: dict) -> None :
+
+    contenu = getBillePlateau(plateau, getSourcePositionDeplacement(deplacement))
+    viderPositionPlateau(plateau, getSourcePositionDeplacement(deplacement))
+    setBillePlateau(plateau, getDestinationPositionDeplacement(deplacement), contenu)
+
+    for i in getListePositionsAsupprimerDeplacement(deplacement):
+        position, contenu = i
+        viderPositionPlateau(plateau, tupleToPosition(position))
+
+    return None
+
+#def annulerDeplacementPlateau(plateau: list[list[dict[str, str] | None]], deplacement: dict) -> None :
+
